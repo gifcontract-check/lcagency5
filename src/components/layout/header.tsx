@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Rocket } from "lucide-react";
@@ -15,6 +15,20 @@ const navLinks = [
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showCta, setShowCta] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 200) {
+        setShowCta(true);
+      } else {
+        setShowCta(false);
+      }
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -36,7 +50,13 @@ export default function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex flex-1 items-center justify-end">
+        <div className="flex flex-1 items-center justify-end space-x-4">
+          <Button
+            asChild
+            className={`hidden md:flex bg-accent hover:bg-accent/90 text-accent-foreground transition-opacity duration-300 ${showCta ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+          >
+            <a href="#contact">Demander un devis</a>
+          </Button>
           <Sheet open={isMenuOpen} onOpenChange={setIsMenuOpen}>
             <SheetTrigger asChild>
               <Button
@@ -70,6 +90,9 @@ export default function Header() {
                       {link.label}
                     </a>
                   ))}
+                   <Button asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
+                    <a href="#contact">Demander un devis</a>
+                  </Button>
                 </div>
               </div>
             </SheetContent>

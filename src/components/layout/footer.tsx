@@ -1,4 +1,4 @@
-import { Rocket, Twitter, Github, Linkedin } from "lucide-react";
+import { Rocket } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -13,15 +13,7 @@ export default function Footer() {
             © {new Date().getFullYear()} LC Agency. Tous droits réservés.
           </p>
           <div className="flex space-x-4">
-            <a href="#" className="text-muted-foreground hover:text-foreground">
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-foreground">
-              <Github className="h-5 w-5" />
-            </a>
-            <a href="#" className="text-muted-foreground hover:text-foreground">
-              <Linkedin className="h-5 w-5" />
-            </a>
+            {/* Social icons removed */}
           </div>
         </div>
       </div>
