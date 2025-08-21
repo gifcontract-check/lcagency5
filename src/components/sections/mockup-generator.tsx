@@ -1,6 +1,7 @@
 "use client";
 
-import { useFormState, useFormStatus } from "react-dom";
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 import Image from "next/image";
 import { generateMockup } from "@/app/actions";
 import { Button } from "@/components/ui/button";
@@ -33,7 +34,7 @@ function SubmitButton() {
 
 export default function MockupGenerator() {
   const initialState = { error: undefined, data: undefined };
-  const [state, formAction] = useFormState(generateMockup, initialState);
+  const [state, formAction] = useActionState(generateMockup, initialState);
   const { toast } = useToast();
 
   useEffect(() => {
