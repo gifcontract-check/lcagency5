@@ -1,5 +1,3 @@
-'use server';
-
 /**
  * @fileOverview AI-powered website mockup generator based on a business description.
  *
