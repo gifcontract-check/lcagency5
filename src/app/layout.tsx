@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'Zenith Sites | Agence Web Professionnelle',
+  title: 'LC Agency | Agence Web Professionnelle',
   description: "Création de sites web futuristes et professionnels pour PME et particuliers.",
 };
 

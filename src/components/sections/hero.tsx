@@ -18,7 +18,7 @@ export default function Hero() {
               <a href="#contact">Demander un devis</a>
             </Button>
             <Button asChild variant="outline" size="lg">
-              <a href="#portfolio">Nos réalisations</a>
+              <a href="#services">Nos Services</a>
             </Button>
           </div>
         </div>

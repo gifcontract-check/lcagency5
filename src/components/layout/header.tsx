@@ -7,7 +7,6 @@ import { Menu, Rocket } from "lucide-react";
 
 const navLinks = [
   { href: "#services", label: "Services" },
-  { href: "#portfolio", label: "Réalisations" },
   { href: "#about", label: "À propos" },
   { href: "#testimonials", label: "Témoignages" },
   { href: "#ai-generator", label: "Générateur IA" },
@@ -23,7 +22,7 @@ export default function Header() {
         <a href="#" className="mr-6 flex items-center space-x-2">
           <Rocket className="h-6 w-6 text-accent" />
           <span className="font-bold sm:inline-block font-headline">
-            Zenith Sites
+            LC Agency
           </span>
         </a>
         <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
@@ -56,7 +55,7 @@ export default function Header() {
               >
                 <Rocket className="h-6 w-6 text-accent" />
                 <span className="font-bold sm:inline-block font-headline">
-                  Zenith Sites
+                  LC Agency
                 </span>
               </a>
               <div className="my-4 h-[calc(100vh-8rem)] pb-10 pl-6">

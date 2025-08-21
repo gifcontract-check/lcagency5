@@ -1,7 +1,6 @@
 import Header from '@/components/layout/header';
 import Hero from '@/components/sections/hero';
 import Services from '@/components/sections/services';
-import Portfolio from '@/components/sections/portfolio';
 import About from '@/components/sections/about';
 import Testimonials from '@/components/sections/testimonials';
 import MockupGenerator from '@/components/sections/mockup-generator';
@@ -15,7 +14,6 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Services />
-        <Portfolio />
         <About />
         <Testimonials />
         <MockupGenerator />
