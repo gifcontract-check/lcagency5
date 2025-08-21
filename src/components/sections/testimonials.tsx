@@ -1,24 +1,63 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import { Star } from "lucide-react";
+import { Star, StarHalf } from "lucide-react";
 
 const testimonials = [
   {
     name: "Sophie Dubois",
     company: "CEO de Alpha Startup",
     testimonial: "LC Agency a transformé notre vision en une réalité numérique époustouflante. Leur professionnalisme et leur créativité sont sans égal. Le résultat a dépassé toutes nos attentes !",
+    rating: 5,
   },
   {
     name: "Marc Petit",
     company: "Gérant de Mode & Co",
     testimonial: "Notre nouvelle boutique en ligne est un énorme succès. L'équipe a été à l'écoute et a su nous guider à chaque étape. Je recommande vivement leurs services.",
+    rating: 5,
   },
   {
     name: "Émilie Girard",
     company: "Fondatrice de Conseil Pro",
     testimonial: "La refonte de notre site a redynamisé notre image de marque. Le design est moderne et l'expérience utilisateur est parfaite. Un travail exceptionnel !",
+    rating: 4.5,
+  },
+   {
+    name: "Lucas Martin",
+    company: "Artisan local",
+    testimonial: "Je suis ravi du site vitrine créé par LC Agency. C'est simple, élégant et ça représente parfaitement mon activité. Le support a été très réactif.",
+    rating: 5,
+  },
+  {
+    name: "Juliette Lefebvre",
+    company: "Créatrice de contenu",
+    testimonial: "Une collaboration fantastique ! Le site est magnifique et très performant. Ils ont su capturer l'essence de ma marque personnelle. Je suis très satisfaite.",
+    rating: 5,
+  },
+  {
+    name: "Thomas Bernard",
+    company: "Coach Sportif",
+    testimonial: "Le site a grandement amélioré ma visibilité en ligne. Le design est dynamique et motive mes clients. Une très bonne expérience de A à Z.",
+    rating: 4.5,
   },
 ];
+
+const renderStars = (rating: number) => {
+  const stars = [];
+  const fullStars = Math.floor(rating);
+  const hasHalfStar = rating % 1 !== 0;
+
+  for (let i = 0; i < fullStars; i++) {
+    stars.push(<Star key={`full-${i}`} className="h-5 w-5 fill-accent text-accent" />);
+  }
+  if (hasHalfStar) {
+    stars.push(<StarHalf key="half" className="h-5 w-5 fill-accent text-accent" />);
+  }
+  const emptyStars = 5 - Math.ceil(rating);
+  for (let i = 0; i < emptyStars; i++) {
+    stars.push(<Star key={`empty-${i}`} className="h-5 w-5 text-accent" />);
+  }
+  return stars;
+};
 
 export default function Testimonials() {
   return (
@@ -44,9 +83,7 @@ export default function Testimonials() {
                   <Card>
                     <CardContent className="flex flex-col items-center justify-center p-6 text-center space-y-4 min-h-[250px]">
                        <div className="flex">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="h-5 w-5 fill-accent text-accent" />
-                        ))}
+                        {renderStars(item.rating)}
                       </div>
                       <p className="text-muted-foreground italic">"{item.testimonial}"</p>
                       <div className="flex items-center space-x-3 pt-4">
