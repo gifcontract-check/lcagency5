@@ -2,7 +2,8 @@
 "use server";
 
 import { z } from "zod";
-import { generateMockupFromDescription, GenerateMockupOutput } from "@/ai/flows/generate-mockup";
+import { generateMockupFromDescription } from "@/ai/flows/generate-mockup";
+import type { GenerateMockupOutput } from "@/ai/flows/generate-mockup.types";
 
 const GenerateMockupActionInputSchema = z.object({
   businessDescription: z.string().min(20, { message: "La description doit contenir au moins 20 caractères." }),
