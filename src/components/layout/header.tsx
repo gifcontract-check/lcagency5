@@ -9,7 +9,8 @@ const navLinks = [
   { href: "#services", label: "Services" },
   { href: "#about", label: "À propos" },
   { href: "#testimonials", label: "Témoignages" },
-  { href: "#ai-generator", label: "Générateur IA" },
+  { href: "#process", label: "Processus" },
+  { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
 

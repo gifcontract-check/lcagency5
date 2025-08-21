@@ -3,7 +3,8 @@ import Hero from '@/components/sections/hero';
 import Services from '@/components/sections/services';
 import About from '@/components/sections/about';
 import Testimonials from '@/components/sections/testimonials';
-import MockupGenerator from '@/components/sections/mockup-generator';
+import Process from '@/components/sections/process';
+import Faq from '@/components/sections/faq';
 import Contact from '@/components/sections/contact';
 import Footer from '@/components/layout/footer';
 
@@ -16,7 +17,8 @@ export default function Home() {
         <Services />
         <About />
         <Testimonials />
-        <MockupGenerator />
+        <Process />
+        <Faq />
         <Contact />
       </main>
       <Footer />

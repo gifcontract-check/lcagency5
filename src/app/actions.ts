@@ -2,42 +2,6 @@
 "use server";
 
 import { z } from "zod";
-import { generateMockupFromDescription } from "@/ai/flows/generate-mockup";
-import type { GenerateMockupOutput } from "@/ai/flows/generate-mockup.types";
-
-const GenerateMockupActionInputSchema = z.object({
-  businessDescription: z.string().min(20, { message: "La description doit contenir au moins 20 caractères." }),
-});
-
-interface GenerateMockupActionState {
-  data?: GenerateMockupOutput;
-  error?: string | { businessDescription?: string[] };
-}
-
-export async function generateMockup(
-  prevState: GenerateMockupActionState,
-  formData: FormData
-): Promise<GenerateMockupActionState> {
-  const validatedFields = GenerateMockupActionInputSchema.safeParse({
-    businessDescription: formData.get("businessDescription"),
-  });
-
-  if (!validatedFields.success) {
-    return {
-      error: validatedFields.error.flatten().fieldErrors,
-    };
-  }
-
-  try {
-    const result = await generateMockupFromDescription({
-      businessDescription: validatedFields.data.businessDescription,
-    });
-    return { data: result };
-  } catch (error) {
-    console.error("Mockup generation failed:", error);
-    return { error: "Une erreur inattendue est survenue. Veuillez réessayer." };
-  }
-}
 
 const ContactFormSchema = z.object({
   name: z.string().min(2, { message: "Le nom doit contenir au moins 2 caractères." }),
