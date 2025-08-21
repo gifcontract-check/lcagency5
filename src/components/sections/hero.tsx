@@ -7,7 +7,10 @@ export default function Hero() {
         <div className="flex flex-col items-center space-y-6 text-center">
           <div className="max-w-3xl">
             <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl font-headline">
-              Créons ensemble votre présence en ligne
+              Créons ensemble votre{" "}
+              <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+                présence en ligne
+              </span>
             </h1>
             <p className="mt-4 text-lg text-muted-foreground md:text-xl">
               Des sites web sur mesure, performants et au design futuriste pour propulser votre activité.
